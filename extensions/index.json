@@ -75,21 +75,25 @@
     {
       "id": "pc-check",
       "name": "PC Check",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "api": 1,
       "author": "Heronite",
-      "description": "A game's system requirements from its Steam page, on the game's page: minimum, recommended and SteamOS + Linux.",
+      "description": "A game's system requirements from its Steam page, on the game's page, and whether this computer meets them, with a resolution to start from.",
       "os": [],
       "hosts": [
         "store.steampowered.com"
       ],
-      "permissionsDigest": "f34ba319021d272f63c1b8f21c6da727eee46e3ac906625d4651aebda0edd796",
+      "permissionsDigest": "7a77a4e3e5b2e7f0e8cd4a5ef36391b177348815748a5b06fa7986c49019e70e",
       "riskSummary": {
         "level": "medium",
         "items": [
           {
             "level": "medium",
             "title": "Connects to store.steampowered.com"
+          },
+          {
+            "level": "medium",
+            "title": "Reads what this computer is"
           },
           {
             "level": "low",
@@ -100,11 +104,11 @@
       "license": "MIT",
       "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/pc-check",
       "package": {
-        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/69a4bc587aa578099425d0190246e475bfa7270b/extensions/packages/pc-check-1.0.0.heronite-ext",
-        "sha256": "945e0112acd19d332600223a3b5d74dc9f0ef28fd150b0cc76e41367d7e8f9a7",
-        "size": 36753
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/00158fa423edd989c2a30c74c48927ac410532e3/extensions/packages/pc-check-1.1.0.heronite-ext",
+        "sha256": "24656b66a2ee684af4fd09e84c52ad13e17c036ecb802db7457e538f453b7f57",
+        "size": 36766
       },
-      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/69a4bc587aa578099425d0190246e475bfa7270b/extensions/packages"
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/00158fa423edd989c2a30c74c48927ac410532e3/extensions/packages"
     },
     {
       "id": "players-now",
