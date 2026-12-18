@@ -7,7 +7,7 @@
     {
       "id": "boot-video",
       "name": "Boot Video",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "api": 1,
       "author": "Heronite",
       "description": "Plays a video of yours when Heronite starts, like a console booting up: one for console mode, one for the desktop. Any key or click (or a controller button in console mode) skips it.",
@@ -26,11 +26,11 @@
       "license": "MIT",
       "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/boot-video",
       "package": {
-        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/c4b4edced0f40fe68e23da742441e4efad73f21e/extensions/packages/boot-video-1.0.2.heronite-ext",
-        "sha256": "30a77d93da1724ef75d229052e2bfe57ad4ccf7ec282e4914ce0879b5cb0585d",
-        "size": 11023
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/47cd138e9013bd781ebf4a5acca7b86159a3bbef/extensions/packages/boot-video-1.0.3.heronite-ext",
+        "sha256": "d56a0086472e272664d288b233da829a66da25ec63631dddb99269ceae8dc9f2",
+        "size": 11043
       },
-      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/c4b4edced0f40fe68e23da742441e4efad73f21e/extensions/packages"
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/47cd138e9013bd781ebf4a5acca7b86159a3bbef/extensions/packages"
     },
     {
       "id": "library-exporter",
