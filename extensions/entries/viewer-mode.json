@@ -1,0 +1,9 @@
+{
+  "id": "viewer-mode",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/faebd559feb8f61735edf31f29813c3a0cfe11aa/extensions/packages/viewer-mode-1.0.0.heronite-ext",
+    "sha256": "ef0eb0d3182bd59ccc57d6d7f461191a60f3a25c97a4d25e80579f2977bc2b53"
+  }
+}

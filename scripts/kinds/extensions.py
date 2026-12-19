@@ -197,6 +197,42 @@ def duration_text(text):
     return plural(seconds // 60, "minute", "minutes")
 
 
+def short_duration_text(text):
+    """Seconds when not whole minutes (`30 seconds`), else as duration_text."""
+    seconds = 0
+    for n, unit in re.findall(r"(\d+)([a-z]+)", text.strip()):
+        seconds += int(n) * {"s": 1, "m": 60, "min": 60, "h": 3600, "d": 86400}.get(unit, 0)
+    if seconds % 60:
+        return "1 second" if seconds == 1 else f"{seconds} seconds"
+    return duration_text(text)
+
+
+# Heronite's parts an extension can hide and pages it can replace, in their
+# order and words (heronite_package::ui_parts).
+UI_PARTS = {
+    "action.play": "Play", "action.install": "Install", "action.uninstall": "Uninstall",
+    "nav.downloads": "the Downloads page", "nav.stats": "the Statistics page", "nav.wine": "the Wine Manager page",
+    "nav.emulators": "the Emulators page", "nav.stores": "the store pages",
+    "view.filter_button": "the filter button", "view.quick_toolbar": "the quick toolbar",
+    "view.filter_chips": "the filter chips", "view.mode_switch": "the view switch", "status.pills": "the status pills",
+    "game.status_picker": "a game's status picker", "game.action_buttons": "a game's favourite and settings buttons",
+    "game.rating": "a game's rating", "game.quick_facts": "a game's quick facts", "game.left_off": "where you left off",
+    "game.copies": "a game's copies", "game.overview": "a game's overview", "game.screenshots": "a game's screenshots",
+    "game.media": "a game's store media", "game.details": "a game's details", "game.hltb": "How Long To Beat",
+    "game.achievements": "a game's achievements", "game.timeline": "a game's timeline", "game.related": "related games",
+    "game.links": "a game's links", "card.title": "titles under covers", "card.caption": "captions under covers",
+    "card.store_badges": "store badges on covers", "card.category_badges": "category badges on covers",
+    "card.favourite_star": "the favourite star on covers", "card.status_dot": "the status dot on covers",
+    "card.copies_badge": "the copies badge on covers",
+}
+ROUTES = {
+    "collection": "Collection", "downloads": "Downloads", "stats": "Statistics", "wine": "Wine Manager",
+    "emulators": "Emulators", "epic": "Epic Games", "gog": "GOG", "amazon": "Amazon Games", "itch": "itch.io",
+    "steam": "Steam", "xbox": "Xbox", "battlenet": "Battle.net", "ea": "EA app", "ubisoft": "Ubisoft Connect",
+    "rockstar": "Rockstar Games", "settings": "Settings",
+}
+
+
 def memory_bytes(value):
     if value is None:
         return DEFAULT_MEMORY
@@ -251,6 +287,7 @@ def summary(m):
         "notes": (MEDIUM, "your notes on games"),
         "paths": (MEDIUM, "where your games are installed"),
         "hidden": (MEDIUM, "the games you hid"),
+        "emulators": (LOW, "which emulators you have and the systems they play"),
     }
     for scope in lib.get("read", []):
         if scope not in reads:
@@ -258,21 +295,30 @@ def summary(m):
     for scope in sorted(set(lib.get("read", [])), key=list(reads).index):
         level, what = reads[scope]
         out.append((level, f"Reads {what}"))
+    # In Heronite's order of the scopes (LibraryWriteScope), once each.
     writes = {
-        "status": "games' statuses",
-        "categories": "games' categories",
-        "metadata": "games' details (titles, descriptions, pictures)",
-        "favourite": "which games are favourites",
-        "rating": "games' ratings",
-        "notes": "your notes on games",
+        "status": (MEDIUM, "Changes games' statuses"),
+        "categories": (MEDIUM, "Changes games' categories"),
+        "metadata": (MEDIUM, "Changes games' details (titles, descriptions, genres)"),
+        "favourite": (MEDIUM, "Changes which games are favourites"),
+        "rating": (MEDIUM, "Changes games' ratings"),
+        "notes": (MEDIUM, "Changes your notes on games"),
+        "achievements": (MEDIUM, "Adds achievements to games that have none of their own"),
+        "unlocks": (LOW, "Unlocks achievements while you play, with Heronite's notice"),
+        "playtime": (MEDIUM, "Adds past play sessions and time played to games"),
+        "art": (MEDIUM, "Gives games covers, backgrounds and logos"),
+        "hidden": (HIGH, "Hides games and shows hidden ones again"),
+        "structure": (MEDIUM, "Adds, renames and deletes categories, smart categories and statuses"),
     }
     for scope in lib.get("write", []):
         if scope not in writes:
             fail(f"permissions.library.write: {scope!r} is not one of {', '.join(writes)}")
     for scope in sorted(set(lib.get("write", [])), key=list(writes).index):
-        out.append((MEDIUM, f"Changes {writes[scope]}"))
+        out.append(writes[scope])
     for _ in set(lib.get("create", [])):
         out.append((HIGH, "Adds games to your library"))
+    if lib.get("remove"):
+        out.append((MEDIUM, "Opens Remove from Collection for a game"))
     if lib.get("store"):
         name = m.get("library", {}).get("name", "a store")
         out.append((HIGH, f"Adds the games of {name} to your library"))
@@ -280,10 +326,19 @@ def summary(m):
         ("observe", LOW, "Knows when you start and stop games"),
         ("hook", MEDIUM, "Adjusts how a game starts"),
         ("veto", MEDIUM, "May stop a game from starting"),
-        ("control", MEDIUM, "Starts and stops games"),
+        ("control", MEDIUM, "Starts and stops games, and opens Install and Uninstall for them"),
     ):
         if launch.get(key):
             out.append((level, title))
+    downloads = p.get("downloads", {})
+    if downloads.get("observe"):
+        out.append((LOW, "Sees what Heronite is downloading and installing, and how far it is"))
+    if downloads.get("control"):
+        out.append((LOW, "Pauses and resumes downloads"))
+    others = p.get("extensions", {})
+    for key, what in (("read", "Reads what these extensions publish for other extensions"), ("run", "Runs commands of these extensions")):
+        if others.get(key):
+            out.append((LOW, f"{what}: {', '.join(others[key])}"))
     for w in auth.get("web_login", []):
         out.append((HIGH, f"Signs you in to {w.get('session_for', '')}"))
     if auth.get("secrets"):
@@ -298,11 +353,23 @@ def summary(m):
         out.append((MEDIUM, "Reads what this computer is"))
     if "background" in p:
         b = p["background"]
-        out.append((LOW, f"Runs in the background every {duration_text(b.get('every', ''))}"))
+        if b.get("every"):
+            out.append((LOW, f"Runs in the background every {duration_text(b['every'])}"))
         if b.get("while_playing"):
             out.append((MEDIUM, "Also runs while you play"))
+        if b.get("playing"):
+            out.append((MEDIUM, f"Runs every {short_duration_text(b['playing'])} while you play"))
     if ui.get("layout"):
         out.append((LOW, "Changes how the library is laid out"))
+    if ui.get("notifications"):
+        out.append((LOW, "Shows system notifications"))
+    contributes = m.get("contributes", {})
+    hidden = sorted({h.get("target") for h in contributes.get("hide", []) if h.get("target") in UI_PARTS}, key=list(UI_PARTS).index)
+    if hidden:
+        out.append((LOW, f"Hides parts of Heronite: {', '.join(UI_PARTS[t] for t in hidden)}"))
+    replaced = sorted({pg.get("replaces") for pg in contributes.get("nav_pages", []) if pg.get("replaces") in ROUTES}, key=list(ROUTES).index)
+    if replaced:
+        out.append((LOW, f"Replaces pages of Heronite: {', '.join(ROUTES[r] for r in replaced)}"))
     memory = memory_bytes(m.get("memory"))
     if memory > DEFAULT_MEMORY:
         out.append((LOW, f"Uses up to {memory // MB} MB of memory"))
