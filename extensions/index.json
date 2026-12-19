@@ -145,6 +145,65 @@
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/0c7376f9fcfefa78b11621e82212456a06f11f5f/extensions/packages"
     },
     {
+      "id": "psn-library",
+      "name": "PlayStation Library",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "Heronite",
+      "description": "Unofficial, not affiliated with Sony: the PS4 and PS5 games you played, with their play time, last play and trophies, in your library. Read-only: the games are listed, not started.",
+      "os": [],
+      "hosts": [
+        "ca.account.sony.com",
+        "m.np.playstation.com"
+      ],
+      "permissionsDigest": "98ec7a5c82aa40b2e6b254c56452dc752f3b648a12bc9dea288ceaa0f920cfb9",
+      "riskSummary": {
+        "level": "high",
+        "items": [
+          {
+            "level": "high",
+            "title": "Adds the games of PlayStation to your library"
+          },
+          {
+            "level": "high",
+            "title": "Signs you in to ca.account.sony.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to ca.account.sony.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to m.np.playstation.com"
+          },
+          {
+            "level": "medium",
+            "title": "Adds achievements to games that have none of their own"
+          },
+          {
+            "level": "low",
+            "title": "Reads your library's games (titles, platforms, statuses)"
+          },
+          {
+            "level": "low",
+            "title": "Keeps passwords or keys in your system's keyring"
+          },
+          {
+            "level": "low",
+            "title": "Runs in the background every 3 hours"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/psn-library",
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/36d7635092973b8280120315910a8fb9f841ad39/extensions/packages/psn-library-1.0.0.heronite-ext",
+        "sha256": "3ec5295de0bc53e52eb9fd01f81c180fcb7a05480054a423772f8b42a108f17d",
+        "size": 31007
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/36d7635092973b8280120315910a8fb9f841ad39/extensions/packages"
+    },
+    {
       "id": "steam-news",
       "name": "Steam News",
       "version": "1.0.2",
@@ -181,6 +240,42 @@
         "size": 27003
       },
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/c4b4edced0f40fe68e23da742441e4efad73f21e/extensions/packages"
+    },
+    {
+      "id": "viewer-mode",
+      "name": "Viewer Mode",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "Heronite",
+      "description": "Shows your library without Play, Install or Uninstall: a catalogue of the games you own, for a computer you do not play on. A shortcut turns it on and off.",
+      "os": [],
+      "hosts": [],
+      "permissionsDigest": "09c2d1ecae103a482acf2a282c2803c090827b2adf9d42248f950242bb65ca7c",
+      "riskSummary": {
+        "level": "medium",
+        "items": [
+          {
+            "level": "medium",
+            "title": "Adjusts how a game starts"
+          },
+          {
+            "level": "medium",
+            "title": "May stop a game from starting"
+          },
+          {
+            "level": "low",
+            "title": "Hides parts of Heronite: Play, Install, Uninstall, the Downloads page, the Wine Manager page, the Emulators page"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/viewer-mode",
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/faebd559feb8f61735edf31f29813c3a0cfe11aa/extensions/packages/viewer-mode-1.0.0.heronite-ext",
+        "sha256": "ef0eb0d3182bd59ccc57d6d7f461191a60f3a25c97a4d25e80579f2977bc2b53",
+        "size": 19570
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/faebd559feb8f61735edf31f29813c3a0cfe11aa/extensions/packages"
     }
   ]
 }
